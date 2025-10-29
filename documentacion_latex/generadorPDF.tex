@@ -1,0 +1,181 @@
+\documentclass[12pt]{article}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{longtable}
+\geometry{margin=2.5cm}
+
+\begin{document}
+
+% ---------------------- PORTADA ---------------
+\begin{titlepage}
+    \centering
+    \vspace*{3cm}
+    {\Huge \textbf{Documentación Actividad 1\_4 Join Cafetería}}\\[1.5cm]
+    {\Large \textbf{John Arenales}}\\[3cm]
+    \vfill
+\end{titlepage}
+
+% ------ INDICE --
+\tableofcontents
+\newpage
+
+% ---------------------- INTRODUCCION -----------------
+\section{Introducción}
+
+En esta práctica seguimos trabajando con hilos (\textit{Threads}) pero ahora aprendiendo a usar el método \texttt{join()}.  
+El objetivo es lograr que nuestro programa sepa esperar a que un hilo termine antes de seguir con otro proceso.  
+El ejercicio representa una cafetería donde los clientes llegan, esperan y son atendidos por camareros que preparan el café con tiempos aleatorios.  
+Si un camarero se demora más de lo que un cliente está dispuesto a esperar, este se va sin su café.  
+La idea es simular este comportamiento con varios hilos corriendo al tiempo, aprendiendo cómo coordinar y sincronizar sus acciones.
+
+\newpage
+
+% ---------------------- STACK  -----------------
+\section{Stack Tecnológico}
+
+Para el desarrollo de esta práctica se usaron las siguientes tecnologías:
+
+\begin{itemize}
+      \item \textbf{Java:} Lenguaje principal de programación, encargado de la lógica, manejo de hilos y sincronización entre ellos.\\[4pt]
+      \includegraphics[width=0.2\textwidth]{img/Java-Logo.png}
+
+      \item \textbf{JavaFX:} Pensado para la parte visual o interfaz gráfica, permite representar lo que pasa dentro de la cafetería de una forma visual y dinámica.\\[4pt]
+      \includegraphics[width=0.2\textwidth]{img/JavaFX.png}
+
+      \item \textbf{Figma:} Herramienta usada para diseñar de manera previa cómo se vería la interfaz o el flujo de la app.\\[4pt]
+      \includegraphics[width=0.2\textwidth]{img/figma.png}
+
+      \item \textbf{GitHub:} Plataforma utilizada para almacenar el código fuente y compartir avances con otros compañeros.\\[4pt]
+      \includegraphics[width=0.2\textwidth]{img/github.png}
+\end{itemize}
+
+\newpage
+
+% ------------------ REQUISITOS FUNCIONALES -----------------
+\section{Requisitos funcionales}
+
+\begin{itemize}
+    \item Aplicación de escritorio donde se pueda visualizar y monitorear la cafetería.
+    \item Mostrar los clientes que llegan y los que se van.
+    \item Indicar cuáles clientes son atendidos y cuáles no alcanzan a serlo.
+    \item Mostrar qué camareros están ocupados y cuánto se demoran.
+    \item Permitir al administrador ver estadísticas básicas del servicio.
+    \item Guardar un registro básico de las acciones que ocurren.
+\end{itemize}
+
+\newpage
+
+% ----------------- REQUISITOS NO FUNCIONALES ----------------------
+\section{Requisitos no funcionales}
+
+\begin{itemize}
+    \item La aplicación debe responder en menos de 2 segundos por acción.
+    \item Las actualizaciones deben mostrarse en tiempo real.
+    \item La interfaz debe ser visualmente agradable y sencilla de usar.
+    \item Debe verse bien en todas las pantallas.
+\end{itemize}
+
+\newpage
+
+% ---------------------- CASOS DE USO ----------------------
+\section{Casos de uso}
+
+A continuación se muestra una tabla con los casos de uso principales del sistema:
+
+\begin{longtable}{|p{3cm}|p{4cm}|p{6cm}|}
+\hline
+\textbf{Actor} & \textbf{Caso de uso} & \textbf{Descripción} \\
+\hline
+Cliente & Pedir café & El cliente llega, se forma en la fila y espera a ser atendido. \\
+\hline
+Cliente & Irse sin café & Si el tiempo de espera supera su paciencia, se retira. \\
+\hline
+Camarero & Atender cliente & Toma un cliente de la cola y prepara su café con un tiempo aleatorio. \\
+\hline
+Administrador & Monitorear la cafetería & Observa el estado de los camareros y los clientes. \\
+\hline
+Administrador & Ver estadísticas & Consulta cuántos cafés se sirvieron y cuántos clientes se fueron. \\
+\hline
+\end{longtable}
+
+\newpage
+
+% ---------------------- HISTORIAS DE USUARIO ----------------------
+\section{Historias de usuario}
+
+\begin{longtable}{|p{3cm}|p{4cm}|p{6cm}|}
+\hline
+\textbf{Actor} & \textbf{Historia} & \textbf{Criterio de aceptación} \\
+\hline
+Cliente & Como cliente quiero recibir mi café rápido & Se considera cumplido si el cliente es atendido antes de perder la paciencia. \\
+\hline
+Camarero & Como camarero quiero atender varios clientes & Se cumple si el camarero logra atender múltiples clientes sin errores. \\
+\hline
+Administrador & Como administrador quiero ver la actividad en tiempo real & Cumple si la interfaz refleja los cambios conforme suceden. \\
+\hline
+Administrador & Como administrador quiero conocer las estadísticas & Se cumple si al final se puede ver cuántos clientes fueron atendidos y cuántos no. \\
+\hline
+\end{longtable}
+
+\newpage
+
+% ---------------------- ESTRUCTURA ----------------------
+\section{Estructura del código}
+
+El proyecto está compuesto por varias clases que se comunican entre sí mediante hilos:
+
+\begin{itemize}
+    \item \textbf{Main:} Clase principal que crea los objetos de la cafetería, los camareros y los clientes, y arranca los hilos.
+    \item \textbf{Cafeteria:} Controla la lógica principal del programa y mantiene las listas de clientes y camareros.
+    \item \textbf{Camarero:} Representa a los trabajadores que preparan el café, cada uno en su propio hilo.
+    \item \textbf{Cliente:} Simula a los clientes que esperan su café o se van si se demoran mucho.
+\end{itemize}
+
+% \includegraphics[width=0.8\textwidth]{ruta/a/estructura.png}
+
+\newpage
+
+% ---------------------- CLASES PRINCIPALES ----------------------
+\section{Clases principales}
+
+\subsection{Cafeteria}
+Controla la ejecución general del programa y maneja las colas de clientes y el estado de los camareros.  
+Entre sus métodos principales están:
+\begin{itemize}
+    \item \texttt{run()}: Inicia la simulación de la cafetería.
+    \item \texttt{agregarClienteCola()}: Añade un cliente a la lista de espera.
+    \item \texttt{tomarProximoCliente()}: Permite a un camarero atender al siguiente en la cola.
+\end{itemize}
+\includegraphics[width=0.8\textwidth]{img/cafeteria.png}
+
+\subsection{Camarero}
+Cada camarero corre en su propio hilo y se encarga de preparar los cafés.  
+Métodos clave:
+\begin{itemize}
+    \item \texttt{run()}: Define el comportamiento del camarero durante la jornada.
+    \item \texttt{prepararCafe()}: Simula el tiempo de preparación de un café.
+\end{itemize}
+\includegraphics[width=0.8\textwidth]{img/camarero.png}
+
+\subsection{Cliente}
+Los clientes también corren en hilos, cada uno con su nivel de paciencia.  
+Métodos importantes:
+\begin{itemize}
+    \item \texttt{run()}: Controla el tiempo de espera del cliente.
+    \item \texttt{servirCafe()}: Marca al cliente como atendido.
+    \item \texttt{sigueEsperando()}: Permite saber si el cliente todavía puede ser atendido.
+\end{itemize}
+\includegraphics[width=0.8\textwidth]{img/cliente.png}
+
+\newpage
+
+% ---------------------- CONCLUSION ----------------------
+\section{Conclusión}
+
+Con esta práctica aprendimos a manejar la sincronización entre hilos en Java usando el método \texttt{join()}.  
+También entendimos cómo coordinar varios procesos que dependen unos de otros, simulando un entorno real como una cafetería.  
+Además, se reforzaron conceptos de concurrencia, tiempos de espera y control de flujo en aplicaciones multihilo.
+
+\end{document}

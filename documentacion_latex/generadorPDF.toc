@@ -1,0 +1,13 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {section}{\numberline {1}Introducción}{2}{}%
+\contentsline {section}{\numberline {2}Stack Tecnológico}{3}{}%
+\contentsline {section}{\numberline {3}Requisitos funcionales}{4}{}%
+\contentsline {section}{\numberline {4}Requisitos no funcionales}{5}{}%
+\contentsline {section}{\numberline {5}Casos de uso}{6}{}%
+\contentsline {section}{\numberline {6}Historias de usuario}{7}{}%
+\contentsline {section}{\numberline {7}Estructura del código}{8}{}%
+\contentsline {section}{\numberline {8}Clases principales}{9}{}%
+\contentsline {subsection}{\numberline {8.1}Cafeteria}{9}{}%
+\contentsline {subsection}{\numberline {8.2}Camarero}{9}{}%
+\contentsline {subsection}{\numberline {8.3}Cliente}{9}{}%
+\contentsline {section}{\numberline {9}Conclusión}{11}{}%
